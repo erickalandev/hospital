@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: notificacao
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+notificacao:
+  rabbitmq:
+    queue: notificacao_email_queue
+    exchange: notificacao_exchange
+
+
+server:
+  port: 8081

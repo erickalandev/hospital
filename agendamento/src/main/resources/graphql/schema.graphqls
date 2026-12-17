@@ -1,0 +1,107 @@
+type Consulta {
+    id: ID!
+    medico: Medico!
+    paciente: Paciente!
+    enfermeiro: Enfermeiro!
+    dataHoraMarcada: String!
+    descricao: String!
+    prescricaoMedica: String
+    observacao: String
+}
+
+type Endereco {
+    rua: String!
+    cidade: String!
+    estado: String!
+    cep: String!
+    numero: String!
+    complemento: String!
+}
+
+type Enfermeiro {
+    id: ID!
+    nome: String!
+    email: String!
+    contato: String!
+    coren: String!
+    setor: String!
+}
+
+type Medico {
+    id: ID!
+    nome: String!
+    email: String!
+    contato: String!
+    crm: String!
+    especialidade: String!
+}
+
+type Paciente {
+    id: ID!
+    nome: String!
+    email: String!
+    contato: String!
+    cpf: String!
+    endereco: Endereco!
+}
+
+input RegistrarConsultaInput {
+    cpfPaciente: String!
+    crmMedico: String!
+    corenEnfermeiro: String!
+    dataHoraMarcada: String!
+    descricao: String!
+}
+
+input EditarConsultaInput {
+    idConsulta: ID!
+    descricao: String!
+    prescricaoMedica: String!
+    observacao: String!
+}
+
+input PacienteInput {
+    nome: String!
+    email: String!
+    contato: String!
+    cpf: String!
+    endereco: EnderecoInput!
+}
+
+input EnderecoInput {
+    rua: String!
+    cidade: String!
+    estado: String!
+    cep: String!
+    numero: String!
+    complemento: String!
+}
+
+input MedicoInput {
+    nome: String!
+    email: String!
+    contato: String!
+    crm: String!
+    especialidade: String!
+}
+
+input EnfermeiroInput {
+    nome: String!
+    email: String!
+    contato: String!
+    coren: String!
+    setor: String!
+}
+
+extend type Query {
+    buscarConsultaPorId(idConsulta: ID!): Consulta
+    buscarTodasConsultas: [Consulta!]!
+}
+
+extend type Mutation {
+    registrarConsulta(consulta: RegistrarConsultaInput!): Consulta!
+    editarConsulta(consulta: EditarConsultaInput!): Consulta!
+}
+
+
+
